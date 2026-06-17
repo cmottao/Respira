@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "324893784099",
+    "project_id": "ingesoft2-b0ef3",
+    "storage_bucket": "ingesoft2-b0ef3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:324893784099:android:8c30c6544fa4dc60289996",
+        "android_client_info": {
+          "package_name": "com.example.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "324893784099-b7rm7ekvqn5drsjl465da8amrlandk7c.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.app",
+            "certificate_hash": "e04c29ddbe475c7b9481146b85025207944f8767"
+          }
+        },
+        {
+          "client_id": "324893784099-c2m354gjib80dkvpv4ra2af86f7mvif8.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC9dx8lS13GDC_6OwyQl4lwgknl-zydRpU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "324893784099-c2m354gjib80dkvpv4ra2af86f7mvif8.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "324893784099-esgui3fsngvu649haf33rhp94upks7pe.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.app"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

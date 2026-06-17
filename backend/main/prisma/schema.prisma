@@ -1,0 +1,106 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String   @id @default(uuid()) @db.Uuid
+  firebaseUid String   @unique @map("firebase_uid")
+  firstName   String   @map("first_name")
+  lastName    String   @map("last_name")
+  email       String   @unique
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  children      Child[]
+  consultations Consultation[]
+
+  @@map("user")
+}
+
+model Child {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid @map("user_id")
+  firstName String   @map("first_name")
+  lastName  String   @map("last_name")
+  birthDate DateTime @map("birth_date")
+  weight    Float
+  height    Float
+  gender    String
+  status    String
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  consultations Consultation[]
+
+  conditions ChildHasCondition[]
+
+  @@map("child")
+}
+
+model Condition {
+  id          String @id @default(uuid()) @db.Uuid
+  name        String @unique
+  description String
+
+  children ChildHasCondition[]
+
+  @@map("condition")
+}
+
+model ChildHasCondition {
+  childId     String @db.Uuid @map("child_id")
+  conditionId String @db.Uuid @map("condition_id")
+
+  child     Child     @relation(fields: [childId], references: [id], onDelete: Cascade)
+  condition Condition @relation(fields: [conditionId], references: [id], onDelete: Cascade)
+
+  @@id([childId, conditionId])
+  @@map("child_has_condition")
+}
+
+model Consultation {
+  id                String    @id @default(uuid()) @db.Uuid
+  userId            String    @db.Uuid @map("user_id")
+  childId           String    @db.Uuid @map("child_id")
+  title             String
+  status            String
+  riskLevel         String?   @map("risk_level")
+  symptoms          Json
+  possibleCondition String?   @map("possible_condition")
+  recommendations   Json?     @map("recommendations")
+  currentStage      String?   @map("current_stage")
+  startedAt         DateTime  @map("started_at")
+  closedAt          DateTime? @map("closed_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  child Child @relation(fields: [childId], references: [id], onDelete: Cascade)
+
+  messages Message[]
+
+  @@map("consultation")
+}
+
+model Message {
+  id             String      @id @default(uuid()) @db.Uuid
+  consultationId String      @db.Uuid @map("consultation_id")
+  role           MessageRole
+  content        String
+  createdAt      DateTime    @default(now()) @map("created_at")
+
+  consultation Consultation @relation(fields: [consultationId], references: [id], onDelete: Cascade)
+
+  @@map("message")
+}
+
+enum MessageRole {
+  USER
+  ASSISTANT
+
+  @@map("message_role")
+}
